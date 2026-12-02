@@ -1,0 +1,59 @@
+/*
+ * Bütün səhifələr üçün ortaq responsive düzəlişlər.
+ * Hər səhifənin öz <style> blokundan SONRA yüklənir.
+ */
+
+/* Şəkillər və media heç vaxt ekrandan daşmasın */
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* Uzun sözlər / linklər (e-poçt, ünvan) kiçik ekranda sətri qırsın */
+.footer-contact a,
+.footer-contact span {
+  overflow-wrap: anywhere;
+}
+
+/* ===== Planşet / kiçik noutbuk: 993px – 1280px =====
+   Menyu tam görünür, amma sıxılmır: loqo kiçilmir, yazılar bir sətirdə qalır. */
+@media (min-width: 993px) and (max-width: 1280px) {
+  .header-content {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 12px;
+  }
+  .logo {
+    flex-shrink: 0;
+  }
+  .logo-image {
+    height: 56px;
+    margin-right: 0;
+  }
+  .nav-list {
+    gap: 0;
+  }
+  .nav-link {
+    padding: 0.6rem 0.55rem;
+    font-size: 0.84rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+    gap: 5px;
+  }
+  .nav-link .dropdown-icon,
+  .nav-link .fa-chevron-down {
+    font-size: 0.7em;
+  }
+}
+
+/* 993px – 1100px arası: yazılar ən uzun dildə (RU) də sığsın */
+@media (min-width: 993px) and (max-width: 1100px) {
+  .logo-image {
+    height: 48px;
+  }
+  .nav-link {
+    padding: 0.55rem 0.4rem;
+    font-size: 0.78rem;
+  }
+}

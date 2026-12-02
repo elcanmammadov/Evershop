@@ -915,6 +915,7 @@
         animation-delay: 0.3s;
       }
     </style>
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <!-- HEADER -->
@@ -1026,8 +1027,7 @@
                   >
                   <a
                     href="shop.html"
-                    class="dropdown-link"
-                    >Shopping</a
+                    class="dropdown-link" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -1065,6 +1065,9 @@
                   >
                 </li>
               </ul>
+            </li>
+            <li class="nav-item">
+              <a href="integrated.html" class="nav-link" data-i18n-common="navQuality">Keyfiyyət İdarəetməsi</a>
             </li>
             <li class="nav-item">
               <a href="market.html" class="nav-link">
@@ -1200,7 +1203,7 @@
 
         <div class="standards-grid">
           <div class="standard-card">
-            <h3>EN Standartları</h3>
+            <h3 data-i18n-common="stdEn">EN Standartları</h3>
             <p data-i18n="enStandard">
               Struktur polad işləri üçün Avropa standartlarına (məsələn, EN
               1090) və qaynaq keyfiyyəti tələblərinə uyğunluq.
@@ -1208,7 +1211,7 @@
           </div>
 
           <div class="standard-card">
-            <h3>ГОСТ (GOST)</h3>
+            <h3 data-i18n-common="stdGost">GOST Standartları</h3>
             <p data-i18n="gostStandard">
               MDB regionunda ümumi olan material spesifikasiyaları və metal
               konstruksiyalar üçün regional texniki standartlara riayət.
@@ -1216,7 +1219,7 @@
           </div>
 
           <div class="standard-card">
-            <h3>ASME və API</h3>
+            <h3 data-i18n-common="stdAsmeApi">ASME və API</h3>
             <p data-i18n="asmeStandard">
               Təzyiqlə əlaqəli və neft sahəsinə xas konstruksiyalar üçün Amerika
               Mexaniki Mühəndislər Cəmiyyəti və Amerika Neft İnstitutu
@@ -1385,10 +1388,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    Badamdar Estates, M. Mushfiq Street 1C, AZ1006, Baku,
-                    Azerbaijan
-                  </a>
+                  ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
 
                 <li>
@@ -1397,9 +1397,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    Salyan Highway, 32 km, Baku, Azerbaijan
-                  </a>
+                  ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -1797,5 +1795,6 @@
         setupScrollEffects();
       });
     </script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>

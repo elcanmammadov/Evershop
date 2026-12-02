@@ -959,6 +959,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <!-- HEADER -->
@@ -1065,8 +1066,7 @@
                   >
                   <a
                     href="shop.html"
-                    class="dropdown-link"
-                    >Shopping</a
+                    class="dropdown-link" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -1104,6 +1104,9 @@
                   >
                 </li>
               </ul>
+            </li>
+            <li class="nav-item">
+              <a href="integrated.html" class="nav-link" data-i18n-common="navQuality">Keyfiyyət İdarəetməsi</a>
             </li>
             <li class="nav-item">
               <a href="market.html" class="nav-link"
@@ -1245,7 +1248,7 @@
               <h3 data-i18n="pillar1Title">İstehsal</h3>
               <p data-i18n="pillar1Desc">
                 Metallurgiya, yüksək dəqiqlikli emal və beynəlxalq mühəndislik
-                standartları (ASME, EN, ГОСТ, API) üzrə dərin biliklər.
+                standartları (ASME, EN, GOST, API) üzrə dərin biliklər.
               </p>
             </div>
           </div>
@@ -1590,9 +1593,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Badamdar Estates, M. Mushfiq Street 1C, AZ1006, Baku,
-                    Azerbaijan</a
-                  >
+                    ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
                 <li>
                   <i class="fas fa-industry"></i
@@ -1600,8 +1601,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Salyan Highway, 32 km, Baku, Azerbaijan</a
-                  >
+                    ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -1671,7 +1671,7 @@
           pillarsTitle: "Bizim Üç Əsas Sahəmiz",
           pillar1Title: "İstehsal",
           pillar1Desc:
-            "Metallurgiya, yüksək dəqiqlikli emal və beynəlxalq mühəndislik standartları (ASME, EN, ГОСТ, API) üzrə dərin biliklər.",
+            "Metallurgiya, yüksək dəqiqlikli emal və beynəlxalq mühəndislik standartları (ASME, EN, GOST, API) üzrə dərin biliklər.",
           pillar2Title: "Təchizat",
           pillar2Desc:
             "Qlobal strateji tədarük sahəsində onilliklər təcrübəsi, düzgün materialların düzgün layihələrə kompromissiz çatdırılmasını təmin edir.",
@@ -1775,7 +1775,7 @@
           pillarsTitle: "Our Expertise: Three Critical Pillars",
           pillar1Title: "Manufacturing",
           pillar1Desc:
-            "A deep understanding of metallurgy, high-precision fabrication, and international engineering standards (ASME, EN, ГОСТ, API).",
+            "A deep understanding of metallurgy, high-precision fabrication, and international engineering standards (ASME, EN, GOST, API).",
           pillar2Title: "Procurement",
           pillar2Desc:
             "Decades of experience in global strategic sourcing, ensuring that the right materials reach the right projects without compromise.",
@@ -2088,5 +2088,6 @@
           });
       });
     </script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>

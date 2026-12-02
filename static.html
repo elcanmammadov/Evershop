@@ -997,6 +997,7 @@
         animation-delay: 0.5s;
       }
     </style>
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <!-- HEADER -->
@@ -1108,8 +1109,7 @@
                   >
                   <a
                     href="shop.html"
-                    class="dropdown-link"
-                    >Shopping</a
+                    class="dropdown-link" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -1147,6 +1147,9 @@
                   >
                 </li>
               </ul>
+            </li>
+            <li class="nav-item">
+              <a href="integrated.html" class="nav-link" data-i18n-common="navQuality">Keyfiyyət İdarəetməsi</a>
             </li>
             <li class="nav-item">
               <a href="market.html" class="nav-link">
@@ -1332,7 +1335,7 @@
 
         <div class="standards-grid">
           <div class="standard-card">
-            <h3>API Standartları</h3>
+            <h3 data-i18n-common="stdApi">API Standartları</h3>
             <p data-i18n="apiStandardDesc">
               Aşağıdakılar üçün layihələndirmə və istehsal uyğunluğu:
             </p>
@@ -1344,7 +1347,7 @@
           </div>
 
           <div class="standard-card">
-            <h3>ГОСТ (GOST)</h3>
+            <h3 data-i18n-common="stdGost">GOST Standartları</h3>
             <p data-i18n="gostStandardDesc">
               Aşağıdakılar üçün regional MDB standartlarına riayət:
             </p>
@@ -1359,7 +1362,7 @@
           </div>
 
           <div class="standard-card">
-            <h3>API / EN / ГОСТ</h3>
+            <h3 data-i18n-common="stdApiEnGost">API / EN / GOST</h3>
             <p data-i18n="multiStandardDesc">
               Aşağıdakılar üçün hərtərəfli uyğunluq:
             </p>
@@ -1533,10 +1536,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    Badamdar Estates, M. Mushfiq Street 1C, AZ1006, Baku,
-                    Azerbaijan
-                  </a>
+                  ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
 
                 <li>
@@ -1545,9 +1545,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    Salyan Highway, 32 km, Baku, Azerbaijan
-                  </a>
+                  ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -2024,5 +2022,6 @@
         setupScrollEffects();
       });
     </script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>

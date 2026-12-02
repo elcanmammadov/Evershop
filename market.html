@@ -832,6 +832,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <!-- HEADER -->
@@ -949,9 +950,7 @@
                   >
                   <a
                     href="shop.html"
-                    class="dropdown-link"
-                    data-translate="shop"
-                    >Shopping</a
+                    class="dropdown-link" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -989,6 +988,9 @@
                   >
                 </li>
               </ul>
+            </li>
+            <li class="nav-item">
+              <a href="integrated.html" class="nav-link" data-i18n-common="navQuality">Keyfiyyət İdarəetməsi</a>
             </li>
             <li class="nav-item">
               <a
@@ -1343,11 +1345,11 @@
         <div class="capability-badge" data-translate="cap5_title">
           Local Manufacturing – Global Standards
         </div>
-        <div class="capability-badge">NDT &amp; Hydrostatic Testing</div>
-        <div class="capability-badge">U-Stamp Certification</div>
-        <div class="capability-badge">Exotic Alloy Expertise</div>
-        <div class="capability-badge">End-to-End Coordination</div>
-        <div class="capability-badge">Material Traceability</div>
+        <div class="capability-badge" data-i18n-common="capNdt">NDT və Hidrostatik Sınaq</div>
+        <div class="capability-badge" data-i18n-common="capUStamp">U-Stamp Sertifikatı</div>
+        <div class="capability-badge" data-i18n-common="capAlloy">Ekzotik Ərintilər üzrə Təcrübə</div>
+        <div class="capability-badge" data-i18n-common="capE2E">Başdan-sona Koordinasiya</div>
+        <div class="capability-badge" data-i18n-common="capTrace">Materialların İzlənə Bilməsi</div>
       </div>
     </div>
 
@@ -1477,9 +1479,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Badamdar Estates, M. Mushfiq Street 1C, AZ1006, Baku,
-                    Azerbaijan</a
-                  >
+                    ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
                 <li>
                   <i class="fas fa-industry"></i
@@ -1487,8 +1487,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Salyan Highway, 32 km, Baku, Azerbaijan</a
-                  >
+                    ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -1754,7 +1753,7 @@
         ru: '<svg class="flag-icon" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M0 0h640v160H0z"/><path fill="#0039a6" d="M0 160h640v160H0z"/><path fill="#d52b1e" d="M0 320h640v160H0z"/></svg>',
       };
 
-      let currentLang = localStorage.getItem("preferredLanguage") || "en";
+      let currentLang = localStorage.getItem("preferredLanguage") || "az";
 
       function updateLanguage(lang) {
         currentLang = lang;
@@ -1880,5 +1879,6 @@
         });
       });
     </script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>

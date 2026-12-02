@@ -823,7 +823,8 @@
         .capability-card:nth-child(3) { animation-delay: 0.3s; }
         .capability-card:nth-child(4) { animation-delay: 0.4s; }
     </style>
-</head>
+  <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
+  </head>
 <body>
     <!-- HEADER -->
     <header class="header">
@@ -873,7 +874,7 @@
                                 <a href="sealing.html" class="dropdown-link" data-translate="dropdown_sealing">Kipləndirici Elementlər</a>
                                 <a href="oem.html" class="dropdown-link" data-translate="dropdown_oem">OEM Hissələri</a>
                                 <a href="prototype.html" class="dropdown-link" data-translate="dropdown_rd">Tədqiqat və Prototip İstehsalı</a>
-                                <a href="shop.html" class="dropdown-link">Shopping</a>
+                                <a href="shop.html" class="dropdown-link" data-i18n-common="navShop">Mağaza</a>
                             </li>
                         </ul>
                     </li>
@@ -890,6 +891,9 @@
                                 <a href="heat.html" class="dropdown-link" data-translate="dropdown_heat">İstilik Emalı</a>
                             </li>
                         </ul>
+                    </li>
+                    <li class="nav-item">
+                      <a href="integrated.html" class="nav-link" data-i18n-common="navQuality">Keyfiyyət İdarəetməsi</a>
                     </li>
                     <li class="nav-item">
                         <a href="market.html" class="nav-link" data-translate="nav_markets">Bazar Sektorları</a>
@@ -985,7 +989,7 @@
                 <div class="capability-card">
                     <div class="capability-icon"><i class="fas fa-drafting-compass"></i></div>
                     <h3 data-translate="cap3_title">Prototip və Sınaq</h3>
-                    <p data-translate="cap3_desc">Seriyalı istehsaldan əvvəl Bakı bazalı müəssisəmizdə funksional prototiplər yaradır, onların EN, ASME və ГОСТ standartlarına uyğunluğunu yoxlayırıq.</p>
+                    <p data-translate="cap3_desc">Seriyalı istehsaldan əvvəl Bakı bazalı müəssisəmizdə funksional prototiplər yaradır, onların EN, ASME və GOST standartlarına uyğunluğunu yoxlayırıq.</p>
                 </div>
 <!-- 
                 <div class="capability-card">
@@ -1056,11 +1060,11 @@
                             </li>
                             <li>
                                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan" target="_blank" rel="noopener noreferrer" data-translate="footer_address">Badamdar Estates, M. Mushfiq Street 1C, AZ1006, Baku, Azerbaijan</a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan" target="_blank" rel="noopener noreferrer"><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                             </li>
                             <li>
                                 <i class="fas fa-industry" aria-hidden="true"></i>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan" target="_blank" rel="noopener noreferrer" data-translate="footer_workshop">Salyan Highway, 32 km, Baku, Azerbaijan</a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan" target="_blank" rel="noopener noreferrer"><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                             </li>
                         </ul>
                     </div>
@@ -1112,7 +1116,7 @@
                 cap2_title: "Custom Filtration Vessels",
                 cap2_desc: "We have proven experience in the design and manufacture of unique filtration vessels, from initial flow rate studies to high-pressure structural engineering.",
                 cap3_title: "Prototyping & Testing",
-                cap3_desc: "We create functional prototypes at our Baku-based facility before serial production, verifying their compliance with EN, ASME, and ГОСТ standards.",
+                cap3_desc: "We create functional prototypes at our Baku-based facility before serial production, verifying their compliance with EN, ASME, and GOST standards.",
                 cap4_title: "In-House Product Development",
                 cap4_desc: "Our HDPE pipe chocks are a direct result of our R&D process—successfully designed, tested, and manufactured in Azerbaijan to solve specific transport safety challenges.",
                 footer_about: "Have a complex project? Let our engineers and trade experts find the most efficient and reliable solution for your business.",
@@ -1145,7 +1149,7 @@
                 cap2_title: "Fərdi Filtrasiya Tutumları",
                 cap2_desc: "İlkin axın sürəti tədqiqatlarından yüksək təzyiqli struktur mühendisliyinə qədər unikal filtrasiya tutumlarının layihələndirilməsi və istehsalında sübut edilmiş təcrübəmiz var.",
                 cap3_title: "Prototip və Sınaq",
-                cap3_desc: "Seriyalı istehsaldan əvvəl Bakı bazalı müəssisəmizdə funksional prototiplər yaradır, onların EN, ASME və ГОСТ standartlarına uyğunluğunu yoxlayırıq.",
+                cap3_desc: "Seriyalı istehsaldan əvvəl Bakı bazalı müəssisəmizdə funksional prototiplər yaradır, onların EN, ASME və GOST standartlarına uyğunluğunu yoxlayırıq.",
                 cap4_title: "Daxili Məhsul İnkişafı",
                 cap4_desc: "HDPE boru dayaqlarımız bizim T&İ prosesimizin birbaşa nəticəsidir—xüsusi nəqliyyat təhlükəsizliyi problemlərini həll etmək üçün Azərbaycanda uğurla layihələndirilmiş, sınaqdan keçirilmiş və istehsal edilmişdir.",
                 footer_about: "Mürəkkəb layihəniz var? Bizim mühəndislərimiz və ticarət mütəxəssislərimiz biznesiniz üçün ən səmərəli və etibarlı həlli tapsınlar.",
@@ -1323,5 +1327,6 @@
             initScrollToTop();
         });
     </script>
-</body>
+    <script src="assets/js/i18n-common.js"></script>
+  </body>
 </html>

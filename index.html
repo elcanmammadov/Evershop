@@ -34,6 +34,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <!-- Header -->
@@ -173,9 +174,7 @@
                   <a
                     href="shop.html"
                     class="dropdown-link"
-                    role="menuitem"
-                    data-i18n="shop"
-                    >Shopping</a
+                    role="menuitem" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -358,11 +357,10 @@
         loop
         playsinline
         preload="metadata"
-        poster="assets/images/hero.jpg"
         aria-label="Sənaye prosesləri video"
       >
         <source src="assets/video/video.mp4" type="video/mp4" />
-        Brauzeriniz video təqdimatını dəstəkləmir.
+        <span data-i18n-common="videoFallback">Brauzeriniz video təqdimatını dəstəkləmir.</span>
       </video>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content">
@@ -1084,12 +1082,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    <span data-i18n="contactAddress1"
-                      >Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı,
-                      Azərbaycan</span
-                    >
-                  </a>
+                  ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
                 <li>
                   <i style="margin-top: 8px" class="fas fa-industry"></i>
@@ -1097,11 +1090,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    <span data-i18n="contactAddress2"
-                      >Salyan şossesi, 32 km, Bakı, Azərbaycan</span
-                    >
-                  </a>
+                  ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -1138,5 +1127,6 @@
 
     <script src="assets/js/translations.js"></script>
     <script src="assets/js/script.js"></script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>

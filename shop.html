@@ -79,7 +79,7 @@
         border: none; padding: 0; width: 100%; display: block;
       }
       .product-thumb img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition-slow); }
-      .product-card:hover .product-thumb img { transform: scale(1.06); }
+      .product-card:hover .product-thumb img { transform: scale(1.03); }
       .product-thumb .ph {
         width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
         font-size: 3.2rem; color: rgba(255, 255, 255, 0.92);
@@ -194,7 +194,13 @@
       }
       .modal-close { position: absolute; top: 10px; right: 14px; color: var(--primary-blue); z-index: 2; }
       .modal-media { background: var(--light-gray); min-height: 320px; }
-      .modal-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .modal-media { display: flex; flex-direction: column; overflow: hidden; }
+      .modal-media > img { width: 100%; flex: none; height: 420px; object-fit: cover; display: block; }
+      .product-thumb img.fit-contain, .modal-media > img.fit-contain { object-fit: contain; background: #fff; }
+      .gallery-thumbs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 12px; }
+      .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .gallery-thumb { width: 56px; height: 56px; padding: 0; border: 2px solid #fff; border-radius: 6px; overflow: hidden; cursor: pointer; background: #fff; opacity: 0.75; }
+      .gallery-thumb.active, .gallery-thumb:hover { opacity: 1; border-color: var(--accent-orange); }
       .modal-media .ph { height: 100%; min-height: 320px; display: flex; align-items: center; justify-content: center; font-size: 5rem; color: var(--primary-blue); }
       .modal-body { padding: 34px 30px; }
       .modal-cat { font-size: 0.78rem; font-weight: 700; color: var(--accent-orange); text-transform: uppercase; letter-spacing: 1px; }
@@ -229,9 +235,10 @@
         .shop-hero p { font-size: 0.95rem; margin-bottom: 24px; }
         .product-modal-box { grid-template-columns: 1fr; }
         .modal-media, .modal-media .ph { min-height: 220px; max-height: 280px; }
+        .modal-media > img { height: 200px; }
         .quote-fab span:not(.quote-badge) { display: none; }
         .quote-fab { padding: 14px 16px; bottom: 84px; right: 16px; }
-        .shop-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+        .shop-toolbar { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; }
         .shop-filters {
           flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 8px;
           scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -242,6 +249,7 @@
         .shop-search input { padding: 14px 18px 14px 46px; font-size: 0.95rem; }
       }
     </style>
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <!-- Header -->
@@ -381,9 +389,7 @@
                   <a
                     href="shop.html"
                     class="dropdown-link"
-                    role="menuitem"
-                    data-i18n="shop"
-                    >Shopping</a
+                    role="menuitem" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -561,8 +567,8 @@
     <section class="shop-hero">
       <div class="shop-hero-inner">
         <div class="shop-eyebrow">EVERSHOP</div>
-        <h1>Onlayn Məhsul Kataloqu</h1>
-        <p>
+        <h1 data-shop="heroTitle">Onlayn Məhsul Kataloqu</h1>
+        <p data-shop="heroText">
           Kipləndirici elementlər, flanşlar, borular, mexaniki hissələr və sənaye
           avadanlıqları. Lazım olan məhsulları sorğu siyahısına əlavə edin,
           qiymət təklifini qısa müddətdə göndərək.
@@ -574,6 +580,8 @@
             id="shopSearch"
             placeholder="Məhsul axtarın: flanş, conta, dişli..."
             aria-label="Məhsul axtar"
+            data-shop-ph="searchPh"
+            data-shop-aria="searchAria"
           />
         </div>
       </div>
@@ -583,7 +591,7 @@
     <main class="shop-main" id="catalog">
       <div class="shop-container">
         <div class="shop-toolbar">
-          <div class="shop-filters" id="shopFilters" role="tablist" aria-label="Kateqoriyalar"></div>
+          <div class="shop-filters" id="shopFilters" role="tablist" aria-label="Kateqoriyalar" data-shop-aria="catsAria"></div>
           <div class="shop-count" id="shopCount"></div>
         </div>
 
@@ -591,9 +599,9 @@
 
         <div class="shop-empty" id="shopEmpty" hidden>
           <i class="fas fa-box-open" aria-hidden="true"></i>
-          <p>Axtarışınıza uyğun məhsul tapılmadı.</p>
+          <p data-shop="emptyText">Axtarışınıza uyğun məhsul tapılmadı.</p>
           <a href="https://wa.me/994702710066" target="_blank" rel="noopener noreferrer"
-            >Bizə yazın, sizin üçün tapaq →</a
+             data-shop="emptyCta">Bizə yazın, sizin üçün tapaq →</a
           >
         </div>
 
@@ -601,22 +609,22 @@
           <div class="shop-info-item">
             <i class="fas fa-certificate" aria-hidden="true"></i>
             <div>
-              <h3>Sertifikatlı Keyfiyyət</h3>
-              <p>ISO 9001, 14001 və 45001 standartlarına uyğun təchizat.</p>
+              <h3 data-shop="info1t">Sertifikatlı Keyfiyyət</h3>
+              <p data-shop="info1d">ISO 9001, 14001 və 45001 standartlarına uyğun təchizat.</p>
             </div>
           </div>
           <div class="shop-info-item">
             <i class="fas fa-truck" aria-hidden="true"></i>
             <div>
-              <h3>Sürətli Çatdırılma</h3>
-              <p>Anbardakı məhsullar Bakı daxilində qısa müddətdə çatdırılır.</p>
+              <h3 data-shop="info2t">Sürətli Çatdırılma</h3>
+              <p data-shop="info2d">Anbardakı məhsullar Bakı daxilində qısa müddətdə çatdırılır.</p>
             </div>
           </div>
           <div class="shop-info-item">
             <i class="fas fa-file-invoice" aria-hidden="true"></i>
             <div>
-              <h3>Fərdi Qiymət Təklifi</h3>
-              <p>Miqdar və spesifikasiyaya görə ən uyğun qiyməti təqdim edirik.</p>
+              <h3 data-shop="info3t">Fərdi Qiymət Təklifi</h3>
+              <p data-shop="info3d">Miqdar və spesifikasiyaya görə ən uyğun qiyməti təqdim edirik.</p>
             </div>
           </div>
         </div>
@@ -624,33 +632,33 @@
     </main>
 
     <!-- QUOTE CART BUTTON -->
-    <button class="quote-fab" id="quoteFab" aria-label="Sorğu siyahısı">
+    <button class="quote-fab" id="quoteFab" aria-label="Sorğu siyahısı" data-shop-aria="quoteList">
       <i class="fas fa-clipboard-list" aria-hidden="true"></i>
-      <span>Sorğu siyahısı</span>
+      <span data-shop="quoteList">Sorğu siyahısı</span>
       <span class="quote-badge" id="quoteBadge">0</span>
     </button>
 
     <!-- QUOTE DRAWER -->
     <div class="quote-overlay" id="quoteOverlay" hidden></div>
-    <aside class="quote-drawer" id="quoteDrawer" aria-label="Sorğu siyahısı" aria-hidden="true">
+    <aside class="quote-drawer" id="quoteDrawer" aria-label="Sorğu siyahısı" data-shop-aria="quoteList" aria-hidden="true">
       <div class="quote-head">
-        <h2>Sorğu siyahısı</h2>
-        <button class="quote-close" id="quoteClose" aria-label="Bağla">&times;</button>
+        <h2 data-shop="quoteList">Sorğu siyahısı</h2>
+        <button class="quote-close" id="quoteClose" aria-label="Bağla" data-shop-aria="close">&times;</button>
       </div>
       <div class="quote-items" id="quoteItems"></div>
       <div class="quote-form">
-        <label for="quoteName">Ad / Şirkət</label>
-        <input id="quoteName" type="text" placeholder="Məs. ABC MMC" />
-        <label for="quoteNote">Qeyd (ölçü, standart, material)</label>
-        <textarea id="quoteNote" rows="3" placeholder='Məs. 4" 300# SS316 spiral conta'></textarea>
+        <label for="quoteName" data-shop="nameLbl">Ad / Şirkət</label>
+        <input id="quoteName" type="text" placeholder="Məs. ABC MMC" data-shop-ph="namePh" />
+        <label for="quoteNote" data-shop="noteLbl">Qeyd (ölçü, standart, material)</label>
+        <textarea id="quoteNote" rows="3" placeholder='Məs. 4" 300# SS316 spiral conta' data-shop-ph="notePh"></textarea>
         <div class="quote-actions">
           <button class="btn-wa" id="sendWhatsApp">
-            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp ilə göndər
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> <span data-shop="sendWa">WhatsApp ilə göndər</span>
           </button>
           <button class="btn-mail" id="sendEmail">
-            <i class="fas fa-envelope" aria-hidden="true"></i> E-poçt ilə göndər
+            <i class="fas fa-envelope" aria-hidden="true"></i> <span data-shop="sendMail">E-poçt ilə göndər</span>
           </button>
-          <button class="btn-clear" id="clearQuote">Siyahını təmizlə</button>
+          <button class="btn-clear" id="clearQuote" data-shop="clear">Siyahını təmizlə</button>
         </div>
       </div>
     </aside>
@@ -658,7 +666,7 @@
     <!-- PRODUCT MODAL -->
     <div class="product-modal" id="productModal" hidden>
       <div class="product-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <button class="quote-close modal-close" id="modalClose" aria-label="Bağla">&times;</button>
+        <button class="quote-close modal-close" id="modalClose" aria-label="Bağla" data-shop-aria="close">&times;</button>
         <div class="modal-media" id="modalMedia"></div>
         <div class="modal-body">
           <span class="modal-cat" id="modalCat"></span>
@@ -667,12 +675,12 @@
           <ul class="modal-specs" id="modalSpecs"></ul>
           <div class="modal-buy">
             <div class="qty">
-              <button type="button" id="qtyMinus" aria-label="Azalt">−</button>
-              <input type="number" id="qtyInput" min="1" value="1" aria-label="Miqdar" />
-              <button type="button" id="qtyPlus" aria-label="Artır">+</button>
+              <button type="button" id="qtyMinus" aria-label="Azalt" data-shop-aria="decrease">−</button>
+              <input type="number" id="qtyInput" min="1" value="1" aria-label="Miqdar" data-shop-aria="qty" />
+              <button type="button" id="qtyPlus" aria-label="Artır" data-shop-aria="increase">+</button>
             </div>
             <button class="btn-add" id="modalAdd">
-              <i class="fas fa-plus" aria-hidden="true"></i> Sorğuya əlavə et
+              <i class="fas fa-plus" aria-hidden="true"></i> <span data-shop="addToQuote">Sorğuya əlavə et</span>
             </button>
           </div>
         </div>
@@ -811,12 +819,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    <span data-i18n="contactAddress1"
-                      >Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı,
-                      Azərbaycan</span
-                    >
-                  </a>
+                  ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
                 <li>
                   <i style="margin-top: 8px" class="fas fa-industry"></i>
@@ -824,11 +827,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    <span data-i18n="contactAddress2"
-                      >Salyan şossesi, 32 km, Bakı, Azərbaycan</span
-                    >
-                  </a>
+                  ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -859,7 +858,7 @@
     </footer>
 
     <!-- Scroll to Top -->
-    <button class="scroll-to-top" id="scrollToTop" aria-label="Yuxarı qayıt">
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Yuxarı qayıt" data-shop-aria="scrollTop">
       <i class="fas fa-arrow-up"></i>
     </button>
 
@@ -873,127 +872,516 @@
         var WHATSAPP = "994702710066";
         var EMAIL = "sales@evershop.az";
         var STORAGE_KEY = "evershop_quote_v1";
+        var LANGS = ["az", "en", "ru"];
+
+        // ---------- interface texts ----------
+        var UI = {
+          az: {
+            heroTitle: "Onlayn Məhsul Kataloqu",
+            heroText: "Kipləndirici elementlər, flanşlar, borular, mexaniki hissələr və sənaye avadanlıqları. Lazım olan məhsulları sorğu siyahısına əlavə edin, qiymət təklifini qısa müddətdə göndərək.",
+            searchPh: "Məhsul axtarın: flanş, conta, dişli...",
+            searchAria: "Məhsul axtar",
+            catsAria: "Kateqoriyalar",
+            emptyText: "Axtarışınıza uyğun məhsul tapılmadı.",
+            emptyCta: "Bizə yazın, sizin üçün tapaq →",
+            info1t: "Sertifikatlı Keyfiyyət",
+            info1d: "ISO 9001, 14001 və 45001 standartlarına uyğun təchizat.",
+            info2t: "Sürətli Çatdırılma",
+            info2d: "Anbardakı məhsullar Bakı daxilində qısa müddətdə çatdırılır.",
+            info3t: "Fərdi Qiymət Təklifi",
+            info3d: "Miqdar və spesifikasiyaya görə ən uyğun qiyməti təqdim edirik.",
+            quoteList: "Sorğu siyahısı",
+            close: "Bağla",
+            nameLbl: "Ad / Şirkət",
+            namePh: "Məs. ABC MMC",
+            noteLbl: "Qeyd (ölçü, standart, material)",
+            notePh: 'Məs. 4" 300# SS316 spiral conta',
+            sendWa: "WhatsApp ilə göndər",
+            sendMail: "E-poçt ilə göndər",
+            clear: "Siyahını təmizlə",
+            decrease: "Azalt",
+            increase: "Artır",
+            qty: "Miqdar",
+            addToQuote: "Sorğuya əlavə et",
+            details: "Ətraflı",
+            detailsAria: "ətraflı",
+            inList: "Siyahıda",
+            showing: "{n} məhsul göstərilir",
+            listEmpty: "Siyahı boşdur.",
+            listEmpty2: "Kataloqdan məhsul əlavə edin.",
+            remove: "Sil",
+            added: "{name} sorğu siyahısına əlavə edildi",
+            image: "Şəkil",
+            scrollTop: "Yuxarı qayıt",
+            msgHead: "Salam, EVERSHOP. Aşağıdakı məhsullar üçün qiymət təklifi istəyirəm:",
+            pcs: "əd.",
+            msgNote: "Qeyd",
+            msgName: "Ad / Şirkət",
+            subject: "Qiymət təklifi sorğusu",
+          },
+          en: {
+            heroTitle: "Online Product Catalog",
+            heroText: "Sealing elements, flanges, pipes, machined parts and industrial equipment. Add the products you need to your quote list and we will send you an offer shortly.",
+            searchPh: "Search products: flange, gasket, gear...",
+            searchAria: "Search products",
+            catsAria: "Categories",
+            emptyText: "No products match your search.",
+            emptyCta: "Write to us, we will find it for you →",
+            info1t: "Certified Quality",
+            info1d: "Supply in line with ISO 9001, 14001 and 45001 standards.",
+            info2t: "Fast Delivery",
+            info2d: "In-stock items are delivered quickly within Baku.",
+            info3t: "Custom Quotation",
+            info3d: "We offer the best price based on quantity and specification.",
+            quoteList: "Quote list",
+            close: "Close",
+            nameLbl: "Name / Company",
+            namePh: "E.g. ABC LLC",
+            noteLbl: "Note (size, standard, material)",
+            notePh: 'E.g. 4" 300# SS316 spiral wound gasket',
+            sendWa: "Send via WhatsApp",
+            sendMail: "Send via e-mail",
+            clear: "Clear list",
+            decrease: "Decrease",
+            increase: "Increase",
+            qty: "Quantity",
+            addToQuote: "Add to quote",
+            details: "Details",
+            detailsAria: "details",
+            inList: "In list",
+            showing: "Showing {n} products",
+            listEmpty: "The list is empty.",
+            listEmpty2: "Add products from the catalog.",
+            remove: "Remove",
+            added: "{name} added to the quote list",
+            image: "Image",
+            scrollTop: "Back to top",
+            msgHead: "Hello EVERSHOP. I would like a quotation for the following products:",
+            pcs: "pcs",
+            msgNote: "Note",
+            msgName: "Name / Company",
+            subject: "Quotation request",
+          },
+          ru: {
+            heroTitle: "Онлайн-каталог продукции",
+            heroText: "Уплотнительные элементы, фланцы, трубы, механические детали и промышленное оборудование. Добавьте нужные товары в список запроса — мы быстро пришлём коммерческое предложение.",
+            searchPh: "Поиск: фланец, прокладка, шестерня...",
+            searchAria: "Поиск товаров",
+            catsAria: "Категории",
+            emptyText: "По вашему запросу ничего не найдено.",
+            emptyCta: "Напишите нам — мы найдём для вас →",
+            info1t: "Сертифицированное качество",
+            info1d: "Поставки в соответствии со стандартами ISO 9001, 14001 и 45001.",
+            info2t: "Быстрая доставка",
+            info2d: "Товары со склада оперативно доставляются по Баку.",
+            info3t: "Индивидуальное предложение",
+            info3d: "Предлагаем оптимальную цену с учётом количества и спецификации.",
+            quoteList: "Список запроса",
+            close: "Закрыть",
+            nameLbl: "Имя / Компания",
+            namePh: "Напр. ООО ABC",
+            noteLbl: "Примечание (размер, стандарт, материал)",
+            notePh: 'Напр. 4" 300# SS316 спирально-навитая прокладка',
+            sendWa: "Отправить в WhatsApp",
+            sendMail: "Отправить по e-mail",
+            clear: "Очистить список",
+            decrease: "Уменьшить",
+            increase: "Увеличить",
+            qty: "Количество",
+            addToQuote: "Добавить в запрос",
+            details: "Подробнее",
+            detailsAria: "подробнее",
+            inList: "В списке",
+            showing: "Показано товаров: {n}",
+            listEmpty: "Список пуст.",
+            listEmpty2: "Добавьте товары из каталога.",
+            remove: "Удалить",
+            added: "{name} добавлен в список запроса",
+            image: "Изображение",
+            scrollTop: "Наверх",
+            msgHead: "Здравствуйте, EVERSHOP. Прошу коммерческое предложение на следующие товары:",
+            pcs: "шт.",
+            msgNote: "Примечание",
+            msgName: "Имя / Компания",
+            subject: "Запрос коммерческого предложения",
+          },
+        };
+
+        var TAGS = {
+          stock: { az: "Anbarda", en: "In stock", ru: "В наличии" },
+          popular: { az: "Populyar", en: "Popular", ru: "Популярное" },
+          order: { az: "Sifarişlə", en: "Made to order", ru: "Под заказ" },
+        };
 
         var CATEGORIES = [
-          { id: "all", name: "Hamısı" },
-          { id: "sealing", name: "Kipləndirici Elementlər" },
-          { id: "piping", name: "Polad və Boru Aksesuarları" },
-          { id: "machined", name: "Mexaniki Hissələr" },
-          { id: "equipment", name: "Sənaye Avadanlığı" },
-          { id: "fabrication", name: "Statik Avadanlıq" },
-          { id: "oem", name: "OEM Hissələri" },
+          { id: "all", name: { az: "Hamısı", en: "All", ru: "Все" } },
+          { id: "sealing", name: { az: "Kipləndirici Elementlər", en: "Sealing Elements", ru: "Уплотнительные элементы" } },
+          { id: "piping", name: { az: "Polad və Boru Aksesuarları", en: "Steel & Piping Accessories", ru: "Сталь и трубная арматура" } },
+          { id: "machined", name: { az: "Mexaniki Hissələr", en: "Machined Parts", ru: "Механические детали" } },
+          { id: "equipment", name: { az: "Sənaye Avadanlığı", en: "Industrial Equipment", ru: "Промышленное оборудование" } },
+          { id: "fabrication", name: { az: "Statik Avadanlıq", en: "Static Equipment", ru: "Статическое оборудование" } },
+          { id: "oem", name: { az: "OEM Hissələri", en: "OEM Parts", ru: "OEM-детали" } },
         ];
 
+        // Hər məhsulda: az / en / ru → { name, desc, specs }
         var PRODUCTS = [
           {
-            id: "spiral-gasket", cat: "sealing", tag: "Anbarda",
-            name: "Spiral Sarılmış Contalar", icon: "fa-circle-notch",
-            desc: "Neft-qaz, kimya və enerji sahələri üçün yüksək təzyiq və temperatura davamlı spiral sarılmış contalar.",
-            specs: ['Ölçülər: 1/2" – 24"', "Siniflər: 150#, 300#, 600#, 900#, 1500#, 2500#", "ASME B16.20 standartı", "SS304 / SS316 / Qrafit / PTFE"],
+            id: "spiral-gasket", cat: "sealing", tag: "stock",
+            img: "new/spiral-1.jpg", fit: "contain",
+            gallery: ["new/spiral-2.jpg", "new/spiral-3.jpg"],
+            az: {
+              name: "Spiral Sarılmış Contalar",
+              desc: "Neft-qaz, kimya və enerji sahələri üçün yüksək təzyiq və temperatura davamlı spiral sarılmış contalar.",
+              specs: ['Ölçülər: 1/2" – 24"', "Siniflər: 150#, 300#, 600#, 900#, 1500#, 2500#", "ASME B16.20 standartı", "SS304 / SS316 / Qrafit / PTFE"],
+            },
+            en: {
+              name: "Spiral Wound Gaskets",
+              desc: "Spiral wound gaskets resistant to high pressure and temperature for the oil & gas, chemical and energy sectors.",
+              specs: ['Sizes: 1/2" – 24"', "Classes: 150#, 300#, 600#, 900#, 1500#, 2500#", "ASME B16.20 standard", "SS304 / SS316 / Graphite / PTFE"],
+            },
+            ru: {
+              name: "Спирально-навитые прокладки",
+              desc: "Спирально-навитые прокладки, устойчивые к высокому давлению и температуре, для нефтегазовой, химической и энергетической отраслей.",
+              specs: ['Размеры: 1/2" – 24"', "Классы: 150#, 300#, 600#, 900#, 1500#, 2500#", "Стандарт ASME B16.20", "SS304 / SS316 / Графит / PTFE"],
+            },
           },
           {
-            id: "rtj-ring", cat: "sealing", tag: "Anbarda",
-            name: "RTJ Halqa Contalar", img: "material/RTJ Ring .jpeg",
-            desc: "Yüksək təzyiqli flanş birləşmələri üçün Ring Type Joint (oval və oktaqonal) metal halqa contalar.",
-            specs: ["R45-ə qədər ölçülər", "Oval və oktaqonal profil", "Yumşaq dəmir, SS316, F5, Inconel", "API 6A / ASME B16.20"],
+            id: "rtj-ring", cat: "sealing", tag: "stock",
+            img: "new/rtj-cover.jpg", fit: "contain",
+            gallery: ["new/rtj-2.jpg", "new/rtj-1.jpg"],
+            az: {
+              name: "RTJ Halqa Contalar",
+              desc: "Yüksək təzyiqli flanş birləşmələri üçün Ring Type Joint (oval və oktaqonal) metal halqa contalar.",
+              specs: ["R45-ə qədər ölçülər", "Oval və oktaqonal profil", "Yumşaq dəmir, SS316, F5, Inconel", "API 6A / ASME B16.20"],
+            },
+            en: {
+              name: "RTJ Ring Gaskets",
+              desc: "Ring Type Joint (oval and octagonal) metal ring gaskets for high-pressure flange connections.",
+              specs: ["Sizes up to R45", "Oval and octagonal profile", "Soft iron, SS316, F5, Inconel", "API 6A / ASME B16.20"],
+            },
+            ru: {
+              name: "Кольцевые прокладки RTJ",
+              desc: "Металлические кольцевые прокладки Ring Type Joint (овальные и восьмигранные) для фланцевых соединений высокого давления.",
+              specs: ["Размеры до R45", "Овальный и восьмигранный профиль", "Мягкое железо, SS316, F5, Inconel", "API 6A / ASME B16.20"],
+            },
           },
           {
             id: "non-metallic", cat: "sealing",
-            name: "Qeyri-metal Contalar (Klinger)", icon: "fa-ring",
-            desc: "Klingersil və analoq materiallardan kəsilmiş lövhə contalar — su, buxar, yağ və kimyəvi mühitlər üçün.",
-            specs: ["Klingersil C4400 / C4430", "PTFE, qrafit, rezin", "Sifarişə görə kəsim", "DIN / ASME ölçüləri"],
+            img: "new/klinger-1.jpg", fit: "contain",
+            az: {
+              name: "Qeyri-metal Contalar (Klinger)",
+              desc: "Klingersil və analoq materiallardan kəsilmiş lövhə contalar — su, buxar, yağ və kimyəvi mühitlər üçün.",
+              specs: ["Klingersil C4400 / C4430", "PTFE, qrafit, rezin", "Sifarişə görə kəsim", "DIN / ASME ölçüləri"],
+            },
+            en: {
+              name: "Non-metallic Gaskets (Klinger)",
+              desc: "Sheet gaskets cut from Klingersil and equivalent materials — for water, steam, oil and chemical media.",
+              specs: ["Klingersil C4400 / C4430", "PTFE, graphite, rubber", "Cut to order", "DIN / ASME sizes"],
+            },
+            ru: {
+              name: "Неметаллические прокладки (Klinger)",
+              desc: "Листовые прокладки из Klingersil и аналогичных материалов — для воды, пара, масла и химических сред.",
+              specs: ["Klingersil C4400 / C4430", "PTFE, графит, резина", "Резка под заказ", "Размеры DIN / ASME"],
+            },
           },
           {
-            id: "flanges", cat: "piping", tag: "Populyar",
-            name: "Flanşlar", img: "material/FLANGES .jpg",
-            desc: "Weld neck, slip-on, blind, socket weld və lap joint flanşlar — karbon, paslanmayan və ərintili poladdan.",
-            specs: ['Ölçülər: 1/2" – 48"', "ASME B16.5 / B16.47, EN 1092-1", "A105, SS304/316, F51/F53 dupleks", "Zavod sertifikatı (EN 10204 3.1)"],
+            id: "flanges", cat: "piping", tag: "popular",
+            img: "material/FLANGES .jpg",
+            az: {
+              name: "Flanşlar",
+              desc: "Weld neck, slip-on, blind, socket weld və lap joint flanşlar — karbon, paslanmayan və ərintili poladdan.",
+              specs: ['Ölçülər: 1/2" – 48"', "ASME B16.5 / B16.47, EN 1092-1", "A105, SS304/316, F51/F53 dupleks", "Zavod sertifikatı (EN 10204 3.1)"],
+            },
+            en: {
+              name: "Flanges",
+              desc: "Weld neck, slip-on, blind, socket weld and lap joint flanges — in carbon, stainless and alloy steel.",
+              specs: ['Sizes: 1/2" – 48"', "ASME B16.5 / B16.47, EN 1092-1", "A105, SS304/316, F51/F53 duplex", "Mill certificate (EN 10204 3.1)"],
+            },
+            ru: {
+              name: "Фланцы",
+              desc: "Фланцы weld neck, slip-on, blind, socket weld и lap joint — из углеродистой, нержавеющей и легированной стали.",
+              specs: ['Размеры: 1/2" – 48"', "ASME B16.5 / B16.47, EN 1092-1", "A105, SS304/316, дуплекс F51/F53", "Сертификат завода (EN 10204 3.1)"],
+            },
           },
           {
             id: "nozzle-flanges", cat: "piping",
-            name: "Gücləndirilmiş Nozzle Flanşları", img: "material/Reinforced Nozzles Flanges .jpeg",
-            desc: "Təzyiq qabları və rezervuarlar üçün uzun boyunlu, gücləndirilmiş nozzle flanşları.",
-            specs: ["LWN / HB / HE tipləri", "Çertyoja görə istehsal", "Karbon və paslanmayan polad"],
+            img: "material/Reinforced Nozzles Flanges .jpeg",
+            az: {
+              name: "Gücləndirilmiş Nozzle Flanşları",
+              desc: "Təzyiq qabları və rezervuarlar üçün uzun boyunlu, gücləndirilmiş nozzle flanşları.",
+              specs: ["LWN / HB / HE tipləri", "Çertyoja görə istehsal", "Karbon və paslanmayan polad"],
+            },
+            en: {
+              name: "Reinforced Nozzle Flanges",
+              desc: "Long weld neck, reinforced nozzle flanges for pressure vessels and tanks.",
+              specs: ["LWN / HB / HE types", "Manufactured to drawing", "Carbon and stainless steel"],
+            },
+            ru: {
+              name: "Усиленные фланцы-патрубки",
+              desc: "Усиленные фланцы-патрубки с длинной шейкой для сосудов под давлением и резервуаров.",
+              specs: ["Типы LWN / HB / HE", "Изготовление по чертежу", "Углеродистая и нержавеющая сталь"],
+            },
           },
           {
             id: "elbows", cat: "piping",
-            name: "Dirsəklər və Fitinqlər", img: "material/Elbows.jpeg",
-            desc: "45° və 90° dirsəklər, tee, reduktor və qapaqlar — qaynaqlı boru birləşmələri üçün.",
-            specs: ["ASME B16.9 / B16.11", "LR / SR radius", "SCH 10 – XXS", "Karbon, paslanmayan, dupleks"],
+            img: "material/Elbows.jpeg",
+            az: {
+              name: "Dirsəklər və Fitinqlər",
+              desc: "45° və 90° dirsəklər, tee, reduktor və qapaqlar — qaynaqlı boru birləşmələri üçün.",
+              specs: ["ASME B16.9 / B16.11", "LR / SR radius", "SCH 10 – XXS", "Karbon, paslanmayan, dupleks"],
+            },
+            en: {
+              name: "Elbows & Fittings",
+              desc: "45° and 90° elbows, tees, reducers and caps — for welded pipe connections.",
+              specs: ["ASME B16.9 / B16.11", "LR / SR radius", "SCH 10 – XXS", "Carbon, stainless, duplex"],
+            },
+            ru: {
+              name: "Отводы и фитинги",
+              desc: "Отводы 45° и 90°, тройники, переходы и заглушки — для сварных трубных соединений.",
+              specs: ["ASME B16.9 / B16.11", "Радиус LR / SR", "SCH 10 – XXS", "Углеродистая, нержавеющая, дуплекс"],
+            },
           },
           {
             id: "ss-tubes", cat: "piping",
-            name: "Paslanmayan Polad Borular", img: "material/SS Tubes .jpg",
-            desc: "Tikişsiz və qaynaqlı paslanmayan polad borular — alət xətləri, istilik dəyişdiriciləri və proses boruları üçün.",
-            specs: ["SS304/L, SS316/L, 904L", "ASTM A269 / A312 / A213", "Dupleks və super dupleks"],
+            img: "material/SS Tubes .jpg",
+            az: {
+              name: "Paslanmayan Polad Borular",
+              desc: "Tikişsiz və qaynaqlı paslanmayan polad borular — alət xətləri, istilik dəyişdiriciləri və proses boruları üçün.",
+              specs: ["SS304/L, SS316/L, 904L", "ASTM A269 / A312 / A213", "Dupleks və super dupleks"],
+            },
+            en: {
+              name: "Stainless Steel Tubes",
+              desc: "Seamless and welded stainless steel tubes — for instrument lines, heat exchangers and process piping.",
+              specs: ["SS304/L, SS316/L, 904L", "ASTM A269 / A312 / A213", "Duplex and super duplex"],
+            },
+            ru: {
+              name: "Трубы из нержавеющей стали",
+              desc: "Бесшовные и сварные трубы из нержавеющей стали — для импульсных линий, теплообменников и технологических трубопроводов.",
+              specs: ["SS304/L, SS316/L, 904L", "ASTM A269 / A312 / A213", "Дуплекс и супердуплекс"],
+            },
           },
           {
             id: "stud-bolts", cat: "piping",
-            name: "Stud Bolt və Qaykalar", icon: "fa-screwdriver-wrench",
-            desc: "Flanş birləşmələri üçün yüksək möhkəmlikli stud boltlar və ağır altıbucaqlı qaykalar.",
-            specs: ["ASTM A193 B7 / B7M / B8M", "ASTM A194 2H qaykalar", "Sink və PTFE (Xylan) örtük"],
+            img: "new/stud-bolt-1.jpg", fit: "contain",
+            az: {
+              name: "Stud Bolt və Qaykalar",
+              desc: "Flanş birləşmələri üçün yüksək möhkəmlikli stud boltlar və ağır altıbucaqlı qaykalar.",
+              specs: ["ASTM A193 B7 / B7M / B8M", "ASTM A194 2H qaykalar", "Sink və PTFE (Xylan) örtük"],
+            },
+            en: {
+              name: "Stud Bolts & Nuts",
+              desc: "High-strength stud bolts and heavy hex nuts for flange connections.",
+              specs: ["ASTM A193 B7 / B7M / B8M", "ASTM A194 2H nuts", "Zinc and PTFE (Xylan) coating"],
+            },
+            ru: {
+              name: "Шпильки и гайки",
+              desc: "Высокопрочные шпильки и тяжёлые шестигранные гайки для фланцевых соединений.",
+              specs: ["ASTM A193 B7 / B7M / B8M", "Гайки ASTM A194 2H", "Цинковое и PTFE (Xylan) покрытие"],
+            },
           },
           {
-            id: "gears", cat: "machined", tag: "Sifarişlə",
-            name: "Dişli Çarxlar", img: "machined/GEARS.jpg",
-            desc: "Düz, maili və konusvari dişli çarxlar — nümunəyə və ya texniki çertyoja görə CNC emalı.",
-            specs: ["Reverse engineering", "İstilik emalı və bərkitmə", "Modul və diş sayı sifarişə görə"],
+            id: "gears", cat: "machined", tag: "order",
+            img: "machined/GEARS.jpg",
+            az: {
+              name: "Dişli Çarxlar",
+              desc: "Düz, maili və konusvari dişli çarxlar — nümunəyə və ya texniki çertyoja görə CNC emalı.",
+              specs: ["Reverse engineering", "İstilik emalı və bərkitmə", "Modul və diş sayı sifarişə görə"],
+            },
+            en: {
+              name: "Gears",
+              desc: "Spur, helical and bevel gears — CNC machined from a sample or technical drawing.",
+              specs: ["Reverse engineering", "Heat treatment and hardening", "Module and tooth count to order"],
+            },
+            ru: {
+              name: "Зубчатые колёса",
+              desc: "Прямозубые, косозубые и конические шестерни — обработка на ЧПУ по образцу или чертежу.",
+              specs: ["Реверс-инжиниринг", "Термообработка и закалка", "Модуль и число зубьев под заказ"],
+            },
           },
           {
             id: "reductor-gears", cat: "machined",
-            name: "Reduktor Dişliləri", img: "machined/Reductor Gears .jpg",
-            desc: "Sənaye reduktorları üçün dişli valları və dişli dəstlərinin istehsalı və bərpası.",
-            specs: ["Dəqiq CNC emal", "Ərintili polad materiallar", "Keyfiyyət yoxlaması ilə"],
+            img: "machined/Reductor Gears .jpg",
+            az: {
+              name: "Reduktor Dişliləri",
+              desc: "Sənaye reduktorları üçün dişli valları və dişli dəstlərinin istehsalı və bərpası.",
+              specs: ["Dəqiq CNC emal", "Ərintili polad materiallar", "Keyfiyyət yoxlaması ilə"],
+            },
+            en: {
+              name: "Gearbox Gears",
+              desc: "Manufacturing and refurbishment of gear shafts and gear sets for industrial gearboxes.",
+              specs: ["Precision CNC machining", "Alloy steel materials", "Quality inspected"],
+            },
+            ru: {
+              name: "Шестерни редукторов",
+              desc: "Изготовление и восстановление валов-шестерён и зубчатых пар для промышленных редукторов.",
+              specs: ["Точная обработка на ЧПУ", "Легированная сталь", "С контролем качества"],
+            },
           },
           {
             id: "bearing-housing", cat: "machined",
-            name: "Podşipnik Korpusları", img: "machined/BEARİNG HOUSİNG 4 SETS.jpg",
-            desc: "Nasos, konveyer və fırlanan avadanlıqlar üçün podşipnik korpusları.",
-            specs: ["Tökmə və emal", "Dəst halında təchizat", "Çertyoja görə ölçülər"],
+            img: "machined/BEARİNG HOUSİNG 4 SETS.jpg",
+            az: {
+              name: "Podşipnik Korpusları",
+              desc: "Nasos, konveyer və fırlanan avadanlıqlar üçün podşipnik korpusları.",
+              specs: ["Tökmə və emal", "Dəst halında təchizat", "Çertyoja görə ölçülər"],
+            },
+            en: {
+              name: "Bearing Housings",
+              desc: "Bearing housings for pumps, conveyors and rotating equipment.",
+              specs: ["Casting and machining", "Supplied in sets", "Dimensions to drawing"],
+            },
+            ru: {
+              name: "Корпуса подшипников",
+              desc: "Корпуса подшипников для насосов, конвейеров и вращающегося оборудования.",
+              specs: ["Литьё и механообработка", "Поставка комплектами", "Размеры по чертежу"],
+            },
           },
           {
             id: "nozzles", cat: "machined",
-            name: "Nozzle və Püskürtücülər", img: "machined/NOZLES 2 .jpg",
-            desc: "Proses və yanğınsöndürmə sistemləri üçün dəqiq emal olunmuş nozzle və püskürtücülər.",
-            specs: ["Paslanmayan və bürünc", "Xüsusi yiv ölçüləri", "Kiçik və böyük partiyalar"],
+            img: "machined/NOZLES 2 .jpg",
+            az: {
+              name: "Nozzle və Püskürtücülər",
+              desc: "Proses və yanğınsöndürmə sistemləri üçün dəqiq emal olunmuş nozzle və püskürtücülər.",
+              specs: ["Paslanmayan və bürünc", "Xüsusi yiv ölçüləri", "Kiçik və böyük partiyalar"],
+            },
+            en: {
+              name: "Nozzles & Sprayers",
+              desc: "Precision-machined nozzles and sprayers for process and fire-fighting systems.",
+              specs: ["Stainless steel and bronze", "Custom thread sizes", "Small and large batches"],
+            },
+            ru: {
+              name: "Сопла и распылители",
+              desc: "Точно обработанные сопла и распылители для технологических и противопожарных систем.",
+              specs: ["Нержавеющая сталь и бронза", "Нестандартные резьбы", "Малые и большие партии"],
+            },
           },
           {
             id: "water-pump", cat: "equipment",
-            name: "Su Nasosları", img: "equipment/WATER PUMP .jpg",
-            desc: "Sənaye və mədən tətbiqləri üçün mərkəzdənqaçma və drenaj su nasoslarının təchizatı.",
-            specs: ["Aparıcı istehsalçılardan", "Ehtiyat hissələri ilə", "Seçim üzrə mühəndis dəstəyi"],
+            img: "equipment/WATER PUMP .jpg",
+            az: {
+              name: "Su Nasosları",
+              desc: "Sənaye və mədən tətbiqləri üçün mərkəzdənqaçma və drenaj su nasoslarının təchizatı.",
+              specs: ["Aparıcı istehsalçılardan", "Ehtiyat hissələri ilə", "Seçim üzrə mühəndis dəstəyi"],
+            },
+            en: {
+              name: "Water Pumps",
+              desc: "Supply of centrifugal and drainage water pumps for industrial and mining applications.",
+              specs: ["From leading manufacturers", "With spare parts", "Engineering support for selection"],
+            },
+            ru: {
+              name: "Водяные насосы",
+              desc: "Поставка центробежных и дренажных насосов для промышленности и горнодобычи.",
+              specs: ["От ведущих производителей", "С запасными частями", "Инженерная помощь в подборе"],
+            },
           },
           {
-            id: "heat-exchanger", cat: "fabrication", tag: "Sifarişlə",
-            name: "İstilik Dəyişdiriciləri", img: "fabrication/Heat Exchanger .jpg",
-            desc: "Gövdə-boru tipli istilik dəyişdiricilərinin dizaynı və istehsalı.",
-            specs: ["ASME VIII / TEMA", "Karbon və paslanmayan polad", "Hidrotest və NDT"],
+            id: "heat-exchanger", cat: "fabrication", tag: "order",
+            img: "fabrication/Heat Exchanger .jpg",
+            az: {
+              name: "İstilik Dəyişdiriciləri",
+              desc: "Gövdə-boru tipli istilik dəyişdiricilərinin dizaynı və istehsalı.",
+              specs: ["ASME VIII / TEMA", "Karbon və paslanmayan polad", "Hidrotest və NDT"],
+            },
+            en: {
+              name: "Heat Exchangers",
+              desc: "Design and manufacture of shell-and-tube heat exchangers.",
+              specs: ["ASME VIII / TEMA", "Carbon and stainless steel", "Hydrotest and NDT"],
+            },
+            ru: {
+              name: "Теплообменники",
+              desc: "Проектирование и изготовление кожухотрубчатых теплообменников.",
+              specs: ["ASME VIII / TEMA", "Углеродистая и нержавеющая сталь", "Гидроиспытания и НК"],
+            },
           },
           {
             id: "cooler", cat: "fabrication",
-            name: "Hava Soyuducuları", img: "fabrication/COOLER .jpeg",
-            desc: "Proses mayeləri və qazlar üçün hava ilə soyudulan soyuducu bloklar.",
-            specs: ["Sifarişə görə dizayn", "Zavodda sınaq", "Quraşdırma xidməti"],
+            img: "fabrication/COOLER .jpeg",
+            az: {
+              name: "Hava Soyuducuları",
+              desc: "Proses mayeləri və qazlar üçün hava ilə soyudulan soyuducu bloklar.",
+              specs: ["Sifarişə görə dizayn", "Zavodda sınaq", "Quraşdırma xidməti"],
+            },
+            en: {
+              name: "Air Coolers",
+              desc: "Air-cooled cooler units for process fluids and gases.",
+              specs: ["Custom design", "Factory tested", "Installation service"],
+            },
+            ru: {
+              name: "Аппараты воздушного охлаждения",
+              desc: "Блоки воздушного охлаждения для технологических жидкостей и газов.",
+              specs: ["Проект под заказ", "Заводские испытания", "Услуги монтажа"],
+            },
           },
           {
             id: "pressure-vessels", cat: "fabrication",
-            name: "Təzyiq Qabları və Separatorlar", img: "fabrication/Pressure Vessels, Separators and Storage Tanks.jpg",
-            desc: "Təzyiq qabları, separatorlar və saxlama çənlərinin layihələndirilməsi və istehsalı.",
-            specs: ["ASME VIII Div.1", "API 650 çənlər", "Tam sənədləşmə (MDR)"],
+            img: "fabrication/Pressure Vessels, Separators and Storage Tanks.jpg",
+            az: {
+              name: "Təzyiq Qabları və Separatorlar",
+              desc: "Təzyiq qabları, separatorlar və saxlama çənlərinin layihələndirilməsi və istehsalı.",
+              specs: ["ASME VIII Div.1", "API 650 çənlər", "Tam sənədləşmə (MDR)"],
+            },
+            en: {
+              name: "Pressure Vessels & Separators",
+              desc: "Design and manufacture of pressure vessels, separators and storage tanks.",
+              specs: ["ASME VIII Div.1", "API 650 tanks", "Full documentation (MDR)"],
+            },
+            ru: {
+              name: "Сосуды под давлением и сепараторы",
+              desc: "Проектирование и изготовление сосудов под давлением, сепараторов и резервуаров для хранения.",
+              specs: ["ASME VIII Div.1", "Резервуары API 650", "Полная документация (MDR)"],
+            },
           },
           {
             id: "skid", cat: "fabrication",
-            name: "Sənaye Skid Paketləri", img: "skid/Skid .jpg",
-            desc: "Ölçmə, kimyəvi dozalama və nasos skidləri — açar təhvil modul sistemlər.",
-            specs: ["Dizayndan istismara qədər", "Elektrik və avtomatika", "FAT sınaqları"],
+            img: "skid/Skid .jpg",
+            az: {
+              name: "Sənaye Skid Paketləri",
+              desc: "Ölçmə, kimyəvi dozalama və nasos skidləri — açar təhvil modul sistemlər.",
+              specs: ["Dizayndan istismara qədər", "Elektrik və avtomatika", "FAT sınaqları"],
+            },
+            en: {
+              name: "Industrial Skid Packages",
+              desc: "Metering, chemical injection and pump skids — turnkey modular systems.",
+              specs: ["From design to commissioning", "Electrical and automation", "FAT testing"],
+            },
+            ru: {
+              name: "Промышленные блочные модули (скиды)",
+              desc: "Измерительные, дозировочные и насосные скиды — модульные системы под ключ.",
+              specs: ["От проекта до ввода в эксплуатацию", "Электрика и автоматизация", "Заводские испытания (FAT)"],
+            },
           },
           {
             id: "oem-parts", cat: "oem",
-            name: "OEM Ehtiyat Hissələri", img: "oem/WhatsApp Image 2026-02-17 at 16.39.37.jpeg",
-            desc: "Qazma, nasos və kompressor avadanlıqları üçün orijinal və ekvivalent OEM ehtiyat hissələri.",
-            specs: ["Part number ilə sorğu", "Orijinal və ekvivalent", "Qlobal tədarük şəbəkəsi"],
+            img: "oem/WhatsApp Image 2026-02-17 at 16.39.37.jpeg",
+            gallery: ["new/3.jpeg", "new/2.jpeg", "new/1.jpeg", "new/4.jpeg"],
+            az: {
+              name: "Boru Dayaqları. Təhlükəsiz Daşıma və Saxlama üçün Mühəndislik Həlli",
+              desc: "Boru dayaqları boruların təhlükəsiz saxlanması və daşınması üçün nəzərdə tutulub. Daşınma zamanı boruların yük maşınına bərkidilməsinə kömək edir.",
+              specs: ["Material: HDPE", "Rəng: narıncı / qırmızı", "Bəzi modellər mismarla birlikdə gəlir", "Yüksək görünürlüklü rənglərdə mövcuddur", "Bəzi modellər sifarişlə xüsusi rəngdə hazırlanır (əlavə ödənişlə)"],
+            },
+            en: {
+              name: "Pipe Chocks. Safe Pipe Storage and Transportation Solutions",
+              desc: "Pipe chocks are designed for the safe storage and transportation of pipes. They help secure pipe to a truck during transit.",
+              specs: ["Material: HDPE", "Color: orange / red", "Certain styles include nails", "Available in high visibility colors", "Certain styles available in custom colors (additional fees may apply)"],
+            },
+            ru: {
+              name: "Опоры для труб. Инженерное решение для безопасной транспортировки и хранения",
+              desc: "Опоры для труб предназначены для безопасного хранения и транспортировки труб. Помогают надёжно закрепить трубы на грузовике во время перевозки.",
+              specs: ["Материал: HDPE", "Цвет: оранжевый / красный", "Некоторые модели комплектуются гвоздями", "Доступны в цветах повышенной видимости", "Некоторые модели — в индивидуальных цветах (за доплату)"],
+            },
           },
         ];
+
+        // ---------- language ----------
+        function lang() {
+          var l = document.documentElement.lang;
+          if (LANGS.indexOf(l) !== -1) return l;
+          try { l = localStorage.getItem("preferredLanguage"); } catch (e) {}
+          return LANGS.indexOf(l) !== -1 ? l : "az";
+        }
+        function T(key) { var d = UI[lang()] || UI.az; return d[key] !== undefined ? d[key] : UI.az[key]; }
+        function P(p) { return p[lang()] || p.az; }
+        function pname(p) { return P(p).name; }
 
         // ---------- helpers ----------
         function $(id) { return document.getElementById(id); }
@@ -1004,22 +1392,41 @@
         }
         function imgUrl(p) { return encodeURI(IMG + p.img); }
         function catName(id) {
-          for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i].name;
+          for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i].name[lang()] || CATEGORIES[i].name.az;
           return "";
         }
+        function tagName(t) { return TAGS[t] ? TAGS[t][lang()] || TAGS[t].az : ""; }
         function findProduct(id) {
           for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
           return null;
         }
         function media(p, cls) {
           return p.img
-            ? '<img src="' + imgUrl(p) + '" alt="' + esc(p.name) + '" loading="lazy" />'
+            ? '<img' + (p.fit === "contain" ? ' class="fit-contain"' : '') + ' src="' + imgUrl(p) + '" alt="' + esc(pname(p)) + '" loading="lazy" />'
             : '<div class="' + (cls || "ph") + '"><i class="fas ' + (p.icon || "fa-box") + '" aria-hidden="true"></i></div>';
         }
+        // Üz qabığı (p.img) + əlavə şəkillər (p.gallery) modalda thumbnail kimi
+        function modalMedia(p) {
+          var list = p.img ? [p.img].concat(p.gallery || []) : [];
+          if (list.length < 2) return media(p);
+          return '<img class="gallery-main' + (p.fit === "contain" ? " fit-contain" : "") + '" src="' + encodeURI(IMG + list[0]) + '" alt="' + esc(pname(p)) + '" />' +
+            '<div class="gallery-thumbs">' + list.map(function (src, i) {
+              return '<button type="button" class="gallery-thumb' + (i === 0 ? " active" : "") + '" data-src="' + encodeURI(IMG + src) + '" aria-label="' + esc(T("image")) + " " + (i + 1) + '">' +
+                '<img src="' + encodeURI(IMG + src) + '" alt="" /></button>';
+            }).join("") + "</div>";
+        }
         function normalize(s) {
-          return s.toLocaleLowerCase("az")
+          return s.toLocaleLowerCase()
             .replace(/ə/g, "e").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ü/g, "u")
-            .replace(/ş/g, "s").replace(/ç/g, "c").replace(/ğ/g, "g");
+            .replace(/ş/g, "s").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ё/g, "е");
+        }
+        function searchText(p) {
+          // bütün dillərdə axtarılır
+          return LANGS.map(function (l) {
+            var d = p[l] || p.az;
+            var c = CATEGORIES.filter(function (x) { return x.id === p.cat; })[0];
+            return d.name + " " + d.desc + " " + d.specs.join(" ") + " " + (c ? c.name[l] : "");
+          }).join(" ");
         }
 
         var toastTimer;
@@ -1029,6 +1436,17 @@
           t.classList.add("show");
           clearTimeout(toastTimer);
           toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+        }
+
+        // ---------- static texts ----------
+        function applyStatic() {
+          var i, els;
+          els = document.querySelectorAll("[data-shop]");
+          for (i = 0; i < els.length; i++) els[i].textContent = T(els[i].getAttribute("data-shop"));
+          els = document.querySelectorAll("[data-shop-ph]");
+          for (i = 0; i < els.length; i++) els[i].placeholder = T(els[i].getAttribute("data-shop-ph"));
+          els = document.querySelectorAll("[data-shop-aria]");
+          for (i = 0; i < els.length; i++) els[i].setAttribute("aria-label", T(els[i].getAttribute("data-shop-aria")));
         }
 
         // ---------- quote state ----------
@@ -1046,7 +1464,7 @@
           saveQuote();
           var fab = $("quoteFab");
           fab.classList.remove("bump"); void fab.offsetWidth; fab.classList.add("bump");
-          toast(findProduct(id).name + " sorğu siyahısına əlavə edildi");
+          toast(T("added").replace("{name}", pname(findProduct(id))));
         }
 
         // ---------- catalog ----------
@@ -1056,34 +1474,41 @@
           $("shopFilters").innerHTML = CATEGORIES.map(function (c) {
             var count = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter(function (p) { return p.cat === c.id; }).length;
             return '<button class="shop-filter' + (state.cat === c.id ? " active" : "") + '" data-cat="' + c.id +
-              '" role="tab" aria-selected="' + (state.cat === c.id) + '">' + esc(c.name) + " (" + count + ")</button>";
+              '" role="tab" aria-selected="' + (state.cat === c.id) + '">' + esc(c.name[lang()] || c.name.az) + " (" + count + ")</button>";
           }).join("");
         }
 
         function renderGrid() {
-          var q = normalize(state.q.trim());
+          var words = normalize(state.q.trim()).split(/\s+/).filter(Boolean);
           var list = PRODUCTS.filter(function (p) {
             if (state.cat !== "all" && p.cat !== state.cat) return false;
-            if (!q) return true;
-            return normalize(p.name + " " + p.desc + " " + p.specs.join(" ") + " " + catName(p.cat)).indexOf(q) !== -1;
+            if (!words.length) return true;
+            var hay = normalize(searchText(p));
+            // Hər söz tapılmalıdır; uzun sözlərdə sonluq fərqinə (flanşlar / фланец → фланцы) dözümlü
+            return words.every(function (w) {
+              return hay.indexOf(w) !== -1 || (w.length >= 5 && hay.indexOf(w.slice(0, w.length - 2)) !== -1);
+            });
           });
           $("shopGrid").innerHTML = list.map(function (p) {
             var inQuote = !!quote[p.id];
+            var d = P(p);
             return '<article class="product-card">' +
-              '<button class="product-thumb" data-detail="' + p.id + '" aria-label="' + esc(p.name) + ' — ətraflı">' +
-              media(p) + (p.tag ? '<span class="product-tag">' + esc(p.tag) + "</span>" : "") + "</button>" +
+              '<button class="product-thumb" data-detail="' + p.id + '" aria-label="' + esc(d.name) + " — " + esc(T("detailsAria")) + '">' +
+              media(p) + (p.tag ? '<span class="product-tag">' + esc(tagName(p.tag)) + "</span>" : "") + "</button>" +
               '<div class="product-body">' +
               '<span class="product-cat">' + esc(catName(p.cat)) + "</span>" +
-              '<h3 class="product-title">' + esc(p.name) + "</h3>" +
-              '<p class="product-desc">' + esc(p.desc) + "</p>" +
+              '<h3 class="product-title">' + esc(d.name) + "</h3>" +
+              '<p class="product-desc">' + esc(d.desc) + "</p>" +
               '<div class="product-actions">' +
-              '<button class="btn-detail" data-detail="' + p.id + '">Ətraflı</button>' +
+              '<button class="btn-detail" data-detail="' + p.id + '">' + esc(T("details")) + "</button>" +
               '<button class="btn-quick' + (inQuote ? " added" : "") + '" data-add="' + p.id + '">' +
-              (inQuote ? '<i class="fas fa-check"></i> Siyahıda (' + quote[p.id] + ")" : '<i class="fas fa-plus"></i> Sorğuya əlavə et') +
+              (inQuote
+                ? '<i class="fas fa-check" aria-hidden="true"></i> ' + esc(T("inList")) + " (" + quote[p.id] + ")"
+                : '<i class="fas fa-plus" aria-hidden="true"></i> ' + esc(T("addToQuote"))) +
               "</button></div></div></article>";
           }).join("");
           $("shopEmpty").hidden = list.length > 0;
-          $("shopCount").textContent = list.length + " məhsul göstərilir";
+          $("shopCount").textContent = T("showing").replace("{n}", list.length);
         }
 
         // ---------- quote drawer ----------
@@ -1093,18 +1518,19 @@
           $("quoteBadge").textContent = total;
           $("sendWhatsApp").disabled = $("sendEmail").disabled = ids.length === 0;
           if (!ids.length) {
-            $("quoteItems").innerHTML = '<div class="quote-empty"><i class="fas fa-clipboard-list fa-2x"></i><p style="margin-top:12px">Siyahı boşdur.<br/>Kataloqdan məhsul əlavə edin.</p></div>';
+            $("quoteItems").innerHTML = '<div class="quote-empty"><i class="fas fa-clipboard-list fa-2x" aria-hidden="true"></i><p style="margin-top:12px">' +
+              esc(T("listEmpty")) + "<br/>" + esc(T("listEmpty2")) + "</p></div>";
             return;
           }
           $("quoteItems").innerHTML = ids.map(function (id) {
             var p = findProduct(id);
             return '<div class="quote-item">' +
               (p.img ? '<img src="' + imgUrl(p) + '" alt="" />' : '<div class="qi-ph"><i class="fas ' + (p.icon || "fa-box") + '"></i></div>') +
-              '<div class="qi-info"><strong>' + esc(p.name) + "</strong><span>" + esc(catName(p.cat)) + "</span></div>" +
-              '<div class="qty"><button type="button" data-dec="' + id + '" aria-label="Azalt">−</button>' +
-              '<input type="number" min="1" value="' + quote[id] + '" data-qty="' + id + '" aria-label="Miqdar" />' +
-              '<button type="button" data-inc="' + id + '" aria-label="Artır">+</button></div>' +
-              '<button class="qi-remove" data-remove="' + id + '" aria-label="Sil"><i class="fas fa-trash"></i></button>' +
+              '<div class="qi-info"><strong>' + esc(pname(p)) + "</strong><span>" + esc(catName(p.cat)) + "</span></div>" +
+              '<div class="qty"><button type="button" data-dec="' + id + '" aria-label="' + esc(T("decrease")) + '">−</button>' +
+              '<input type="number" min="1" value="' + quote[id] + '" data-qty="' + id + '" aria-label="' + esc(T("qty")) + '" />' +
+              '<button type="button" data-inc="' + id + '" aria-label="' + esc(T("increase")) + '">+</button></div>' +
+              '<button class="qi-remove" data-remove="' + id + '" aria-label="' + esc(T("remove")) + '"><i class="fas fa-trash" aria-hidden="true"></i></button>' +
               "</div>";
           }).join("");
         }
@@ -1123,28 +1549,32 @@
         }
 
         function buildMessage() {
-          var lines = ["Salam, EVERSHOP. Aşağıdakı məhsullar üçün qiymət təklifi istəyirəm:", ""];
+          var lines = [T("msgHead"), ""];
           Object.keys(quote).forEach(function (id, i) {
-            lines.push(i + 1 + ". " + findProduct(id).name + " — " + quote[id] + " əd.");
+            lines.push(i + 1 + ". " + pname(findProduct(id)) + " — " + quote[id] + " " + T("pcs"));
           });
           var note = $("quoteNote").value.trim();
           var name = $("quoteName").value.trim();
-          if (note) lines.push("", "Qeyd: " + note);
-          if (name) lines.push("", "Ad / Şirkət: " + name);
+          if (note) lines.push("", T("msgNote") + ": " + note);
+          if (name) lines.push("", T("msgName") + ": " + name);
           return lines.join("\n");
         }
 
         // ---------- modal ----------
         var modalId = null;
+        function fillModal(p) {
+          var d = P(p);
+          $("modalCat").textContent = catName(p.cat);
+          $("modalTitle").textContent = d.name;
+          $("modalDesc").textContent = d.desc;
+          $("modalSpecs").innerHTML = d.specs.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+        }
         function openModal(id) {
           var p = findProduct(id);
           if (!p) return;
           modalId = id;
-          $("modalMedia").innerHTML = media(p);
-          $("modalCat").textContent = catName(p.cat);
-          $("modalTitle").textContent = p.name;
-          $("modalDesc").textContent = p.desc;
-          $("modalSpecs").innerHTML = p.specs.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+          $("modalMedia").innerHTML = modalMedia(p);
+          fillModal(p);
           $("qtyInput").value = 1;
           $("productModal").hidden = false;
           document.body.classList.add("no-scroll");
@@ -1157,6 +1587,13 @@
         }
 
         // ---------- events ----------
+        $("modalMedia").addEventListener("click", function (e) {
+          var t = e.target.closest(".gallery-thumb");
+          if (!t) return;
+          this.querySelector(".gallery-main").src = t.getAttribute("data-src");
+          var all = this.querySelectorAll(".gallery-thumb");
+          for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i] === t);
+        });
         $("shopFilters").addEventListener("click", function (e) {
           var b = e.target.closest("[data-cat]");
           if (!b) return;
@@ -1201,7 +1638,7 @@
           window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(buildMessage()), "_blank", "noopener");
         });
         $("sendEmail").addEventListener("click", function () {
-          window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Qiymət təklifi sorğusu") +
+          window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(T("subject")) +
             "&body=" + encodeURIComponent(buildMessage());
         });
 
@@ -1220,12 +1657,24 @@
           else if ($("quoteDrawer").classList.contains("open")) closeDrawer();
         });
 
+        // ---------- render + language changes ----------
+        var renderedLang = null;
+        function renderAll() {
+          renderedLang = lang();
+          applyStatic();
+          renderFilters();
+          renderGrid();
+          renderQuote();
+          if (modalId) fillModal(findProduct(modalId));
+        }
+        new MutationObserver(function () { if (lang() !== renderedLang) renderAll(); })
+          .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+        renderAll();
         // Open a product directly via #product-id
-        renderFilters();
-        renderGrid();
-        renderQuote();
         if (location.hash && findProduct(location.hash.slice(1))) openModal(location.hash.slice(1));
       })();
     </script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>

@@ -1237,6 +1237,7 @@
         animation-delay: 0.3s;
       }
     </style>
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <!-- HEADER -->
@@ -1343,8 +1344,7 @@
                   >
                   <a
                     href="shop.html"
-                    class="dropdown-link"
-                    >Shopping</a
+                    class="dropdown-link" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -1382,6 +1382,9 @@
                   >
                 </li>
               </ul>
+            </li>
+            <li class="nav-item">
+              <a href="integrated.html" class="nav-link" data-i18n-common="navQuality">Keyfiyyət İdarəetməsi</a>
             </li>
             <li class="nav-item">
               <a href="market.html" class="nav-link"
@@ -1667,13 +1670,13 @@
               <div class="color-indicator orange"></div>
               <div class="spec-title">
                 <h3 data-i18n="largeSize">Böyük Ölçü</h3>
-                <span class="item-code">Məhsul 81001</span>
+                <span class="item-code" data-i18n-common="item81001">Məhsul 81001</span>
               </div>
             </div>
             <div class="spec-details">
               <div class="spec-row">
                 <span class="spec-label" data-i18n="dimensions">Ölçülər:</span
-                ><span class="spec-value">8 x 3 x 3½ düym</span>
+                ><span class="spec-value" data-i18n-common="size81001">8 x 3 x 3½ düym</span>
               </div>
               <div class="spec-row">
                 <span class="spec-label" data-i18n="color">Rəng:</span
@@ -1686,7 +1689,7 @@
               <div class="spec-row">
                 <span class="spec-label" data-i18n="pkgQty"
                   >Qablaşdırma miqdarı:</span
-                ><span class="spec-value">50 ədəd / CTN</span>
+                ><span class="spec-value" data-i18n-common="pack50">50 ədəd / qutu</span>
               </div>
               <div class="spec-row">
                 <span class="spec-label" data-i18n="application">Tətbiq:</span
@@ -1698,7 +1701,7 @@
                 ><i class="fas fa-check" style="margin-right: 5px"></i
                 ><span data-i18n="withNails">Mismarla birlikdə</span></span
               >
-              <span class="pkg-badge">CTN · 50 pcs</span>
+              <span class="pkg-badge" data-i18n-common="badge50">Qutu · 50 ədəd</span>
             </div>
           </div>
           <div class="spec-card">
@@ -1706,13 +1709,13 @@
               <div class="color-indicator red"></div>
               <div class="spec-title">
                 <h3 data-i18n="standardSize">Standart Ölçü</h3>
-                <span class="item-code">Məhsul 51001</span>
+                <span class="item-code" data-i18n-common="item51001">Məhsul 51001</span>
               </div>
             </div>
             <div class="spec-details">
               <div class="spec-row">
                 <span class="spec-label" data-i18n="dimensions">Ölçülər:</span
-                ><span class="spec-value">5 x 2 x 2 düym</span>
+                ><span class="spec-value" data-i18n-common="size51001">5 x 2 x 2 düym</span>
               </div>
               <div class="spec-row">
                 <span class="spec-label" data-i18n="color">Rəng:</span
@@ -1725,7 +1728,7 @@
               <div class="spec-row">
                 <span class="spec-label" data-i18n="pkgQty"
                   >Qablaşdırma miqdarı:</span
-                ><span class="spec-value">135 ədəd / CTN</span>
+                ><span class="spec-value" data-i18n-common="pack135">135 ədəd / qutu</span>
               </div>
               <div class="spec-row">
                 <span class="spec-label" data-i18n="application">Tətbiq:</span
@@ -1739,7 +1742,7 @@
                 ><i class="fas fa-check" style="margin-right: 5px"></i
                 ><span data-i18n="withNails">Mismarla birlikdə</span></span
               >
-              <span class="pkg-badge">CTN · 135 pcs</span>
+              <span class="pkg-badge" data-i18n-common="badge135">Qutu · 135 ədəd</span>
             </div>
           </div>
         </div>
@@ -1922,9 +1925,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Badamdar Estates, M. Mushfiq Street 1C, AZ1006, Baku,
-                    Azerbaijan</a
-                  >
+                    ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
                 <li>
                   <i class="fas fa-industry"></i
@@ -1932,8 +1933,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Salyan Highway, 32 km, Baku, Azerbaijan</a
-                  >
+                    ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -2383,5 +2383,6 @@
         setupScrollEffects();
       });
     </script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>

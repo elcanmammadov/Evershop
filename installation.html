@@ -809,7 +809,17 @@
           transform: translateY(0);
         }
       }
+    /* ===== Mobil cədvəl düzəlişi ===== */
+      .table-inner { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      @media (max-width: 576px) {
+        .table-inner { padding: 1.5rem 0.75rem; }
+        .table-inner h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
+        .summary-table { font-size: 0.78rem; }
+        .summary-table th,
+        .summary-table td { padding: 0.6rem 0.45rem; overflow-wrap: anywhere; hyphens: auto; }
+      }
     </style>
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <!-- HEADER -->
@@ -916,8 +926,7 @@
                   >
                   <a
                     href="shop.html"
-                    class="dropdown-link"
-                    >Shopping</a
+                    class="dropdown-link" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -955,6 +964,9 @@
                   >
                 </li>
               </ul>
+            </li>
+            <li class="nav-item">
+              <a href="integrated.html" class="nav-link" data-i18n-common="navQuality">Keyfiyyət İdarəetməsi</a>
             </li>
             <li class="nav-item">
               <a href="market.html" class="nav-link"
@@ -1326,11 +1338,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-i18n="addressText"
-                  >
-                    Badamdar Estates, M. Mushfiq Street 1C, AZ1006, Baku,
-                    Azerbaijan
-                  </a>
+                  ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
                 <li>
                   <i class="fas fa-industry"></i>
@@ -1338,10 +1346,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-i18n="workshopText"
-                  >
-                    Salyan Highway, 32 km, Baku, Azerbaijan
-                  </a>
+                  ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -1736,5 +1741,6 @@
           });
       });
     </script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>

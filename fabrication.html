@@ -879,6 +879,7 @@
         animation-delay: 0.5s;
       }
     </style>
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <!-- HEADER -->
@@ -987,8 +988,7 @@
                   >
                   <a
                     href="shop.html"
-                    class="dropdown-link"
-                    >Shopping</a
+                    class="dropdown-link" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -1026,6 +1026,9 @@
                   >
                 </li>
               </ul>
+            </li>
+            <li class="nav-item">
+              <a href="integrated.html" class="nav-link" data-i18n-common="navQuality">Keyfiyyət İdarəetməsi</a>
             </li>
             <li class="nav-item">
               <a href="market.html" class="nav-link"
@@ -1156,7 +1159,7 @@
                 Ekstremal mühitlərə tab gətirmək üçün xüsusi olaraq dizayn
                 edilmiş və istehsal edilmiş təzyiq avadanlıqları. Bütün qablar
                 sahədə maksimum təhlükəsizlik və etibarlılığı təmin etmək üçün
-                ГОСТ, API 650 standartlarına uyğundur.
+                GOST, API 650 standartlarına uyğundur.
               </p>
             </div>
           </div>
@@ -1174,7 +1177,7 @@
               </h3>
               <p class="service-description" data-i18n="service2Desc">
                 Termal idarəetmə üçün ixtisaslaşdırılmış istehsal. Neft və Qaz
-                və Neft-Kimya sektorlarında optimal səmərəlilik üçün ГОСТ-a
+                və Neft-Kimya sektorlarında optimal səmərəlilik üçün GOST-a
                 uyğun olaraq dizayn edilmiş dəqiq qurulmuş istilik
                 dəyişdiriciləri təqdim edirik.
               </p>
@@ -1528,10 +1531,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-i18n="addressText"
-                    >Badamdar Estates, M. Mushfiq Street 1C, AZ1006, Baku,
-                    Azerbaijan</a
-                  >
+                    ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
                 <li>
                   <i class="fas fa-industry" aria-hidden="true"></i>
@@ -1539,9 +1539,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-i18n="workshopText"
-                    >Salyan Highway, 32 km, Baku, Azerbaijan</a
-                  >
+                    ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -1604,10 +1602,10 @@
           servicesHeading: "İstehsal Xidmətləri",
           service1Title: "Təzyiq Qabları, Separatorlar və Saxlama Çənləri",
           service1Desc:
-            "Ekstremal mühitlərə tab gətirmək üçün xüsusi olaraq dizayn edilmiş və istehsal edilmiş təzyiq avadanlıqları. Bütün qablar sahədə maksimum təhlükəsizlik və etibarlılığı təmin etmək üçün ГОСТ, API 650 standartlarına uyğundur.",
+            "Ekstremal mühitlərə tab gətirmək üçün xüsusi olaraq dizayn edilmiş və istehsal edilmiş təzyiq avadanlıqları. Bütün qablar sahədə maksimum təhlükəsizlik və etibarlılığı təmin etmək üçün GOST, API 650 standartlarına uyğundur.",
           service2Title: "İstilik Dəyişdiriciləri",
           service2Desc:
-            "Termal idarəetmə üçün ixtisaslaşdırılmış istehsal. Neft və Qaz və Neft-Kimya sektorlarında optimal səmərəlilik üçün ГОСТ-a uyğun olaraq dizayn edilmiş dəqiq qurulmuş istilik dəyişdiriciləri təqdim edirik.",
+            "Termal idarəetmə üçün ixtisaslaşdırılmış istehsal. Neft və Qaz və Neft-Kimya sektorlarında optimal səmərəlilik üçün GOST-a uyğun olaraq dizayn edilmiş dəqiq qurulmuş istilik dəyişdiriciləri təqdim edirik.",
           service3Title: "Su Təmizləmə Skid Paketləri",
           service3Desc:
             "Tam inteqrasiya edilmiş, 'qoş-işlət' su təmizləmə həlləri. Filtrasiyadan kimyəvi dozalaşdırmaya qədər, skidlərimiz yüksək səmərəli paketlər ilə tez sahə quraşdırılması üçün mühəndislik edilmişdir.",
@@ -1675,10 +1673,10 @@
           servicesHeading: "Fabrication Services",
           service1Title: "Pressure Vessels, Separators and Storage Tanks",
           service1Desc:
-            "Custom-designed and fabricated pressure equipment built to withstand extreme environments. All vessels are compliant with ГОСТ, API 650 standards to ensure maximum safety and reliability in the field.",
+            "Custom-designed and fabricated pressure equipment built to withstand extreme environments. All vessels are compliant with GOST, API 650 standards to ensure maximum safety and reliability in the field.",
           service2Title: "Heat Exchangers",
           service2Desc:
-            "Specialized manufacturing for thermal management. We provide precision-built heat exchangers designed as per ГОСТ for optimal efficiency in the Oil & Gas and Petrochemical sectors.",
+            "Specialized manufacturing for thermal management. We provide precision-built heat exchangers designed as per GOST for optimal efficiency in the Oil & Gas and Petrochemical sectors.",
           service3Title: "Water Treatment Skid Packages",
           service3Desc:
             "Fully integrated, 'plug-and-play' water treatment solutions. From filtration to chemical dosing, our skids are engineered for rapid onsite installation with high-efficiency packages.",
@@ -1924,5 +1922,6 @@
         setupScrollEffects();
       });
     </script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>

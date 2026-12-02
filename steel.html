@@ -989,6 +989,7 @@
         animation-delay: 0.3s;
       }
     </style>
+    <link rel="stylesheet" href="assets/css/responsive-fixes.css" />
   </head>
   <body>
     <header class="header">
@@ -1099,8 +1100,7 @@
                   >
                   <a
                     href="shop.html"
-                    class="dropdown-link"
-                    >Shopping</a
+                    class="dropdown-link" data-i18n-common="navShop">Mağaza</a
                   >
                 </li>
               </ul>
@@ -1138,6 +1138,9 @@
                   >
                 </li>
               </ul>
+            </li>
+            <li class="nav-item">
+              <a href="integrated.html" class="nav-link" data-i18n-common="navQuality">Keyfiyyət İdarəetməsi</a>
             </li>
             <li class="nav-item">
               <a href="market.html" class="nav-link">
@@ -1334,7 +1337,7 @@
           </div>
 
           <div class="standard-card">
-            <span class="standard-badge">EN / ГОСТ</span>
+            <span class="standard-badge" data-i18n-common="stdEnGost">EN / GOST</span>
             <h3 data-i18n="standard2Title">Avropa və MDB Standartları</h3>
             <p data-i18n="standard2Desc">
               Material dərəcələri, kimyəvi tərkib və mexaniki xüsusiyyətlər
@@ -1498,10 +1501,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Badamdar+Estates,+M.+Mushfiq+Street+1C,+AZ1006,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    Badamdar Estates, M. Mushfiq Street 1C, AZ1006, Baku,
-                    Azerbaijan
-                  </a>
+                  ><span data-i18n-common="addr1">Badamdar Mülkləri, M. Muşfiq küçəsi 1C, AZ1006, Bakı, Azərbaycan</span></a>
                 </li>
 
                 <li>
@@ -1510,9 +1510,7 @@
                     href="https://www.google.com/maps/search/?api=1&query=Salyan+Highway,+32+km,+Baku,+Azerbaijan"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    Salyan Highway, 32 km, Baku, Azerbaijan
-                  </a>
+                  ><span data-i18n-common="addr2">Salyan şossesi, 32 km, Bakı, Azərbaycan</span></a>
                 </li>
               </ul>
             </div>
@@ -1906,5 +1904,6 @@
         setupScrollEffects();
       });
     </script>
+      <script src="assets/js/i18n-common.js"></script>
   </body>
 </html>
